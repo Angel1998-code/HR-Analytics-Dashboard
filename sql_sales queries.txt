@@ -1,0 +1,59 @@
+SELECT * FROM HR_dataset LIMIT 10; #total emps 10
+PRAGMA table_info(HR_dataset);#check column names 
+SELECT COUNT(*) AS total_employees FROM HR_dataset;#total emps 
+#check emp status clean 
+SELECT COUNT(*) AS active_employees FROM HR_dataset WHERE c37 = 'Active'; #active emps 
+#DROP TABLE HR_dataset;
+
+PRAGMA table_info(HR_dataset);
+
+SELECT COUNT(*) AS terminated_employees FROM HR_dataset WHERE c38 = 1; #terminated emps 
+
+#TURNOVER Rate 
+SELECT ROUND((COUNT(CASE WHEN "c37" != 'Active' THEN 1 END) * 100.0)/COUNT(*),2)
+AS attrition_rate
+FROM HR_dataset;
+
+#avg salary 
+SELECT ROUND(AVG(c10),2) AS average_salary
+FROM HR_dataset;
+
+#emps by department
+
+SELECT c26, COUNT(*) AS total_employees FROM HR_dataset
+GROUP BY c26
+ORDER BY total_employees DESC;
+
+#total turnover by depadepartment 
+
+SELECT c26, COUNT(*) AS terminated_employees
+FROM HR_dataset WHERE c37 != 'Active'
+GROUP BY c26
+ORDER BY terminated_employees DESC;
+
+
+#avergae salry by department 
+
+SELECT c26, ROUND(AVG(c10),2) AS average_salary
+FROM HR_dataset
+GROUP BY c26
+ORDER BY average_salary DESC;
+
+
+#performance score count HR_dataset
+
+SELECT  c8,
+COUNT(*) AS employee_count
+FROM HR_dataset
+GROUP BY c8
+ORDER BY employee_count DESC;
+
+
+
+#Recruitment source analysis '
+
+SELECT c28,
+COUNT(*) AS hired_employees
+FROM HR_dataset
+GROUP BY c28
+ORDER BY hired_employees DESC;
